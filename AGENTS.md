@@ -1,70 +1,81 @@
-You are working on a professional scientific music-composition web app.
+# Harm31a Codex Instructions
 
-Project name:
-composer-helper-31
+## Project Identity
+- **Official app name:** Harm31a
+- **Repository name:** Harm31a
+- **Package name:** harm31a
+- **Product description:** One-screen professional composer helper app for **31-EDO / quarter-comma meantone SATB harmonisation**, voice-leading checks, counterpoint checks, and later SATB generation.
 
-Core identity:
-A one-screen composer helper app for 31-EDO / quarter-comma meantone SATB harmonisation.
-
-Non-negotiable theoretical requirements:
-- The app must be native 31-EDO.
-- The app must not treat 12-EDO, MIDI semitones, Riemannian theory, or Neo-Riemannian theory as the internal harmonic truth model.
-- 31-EDO is the native pitch grid.
+## Non-Negotiable 31-EDO Theory Rules
+- The app must be native **31-EDO**.
+- The app must not treat **12-EDO**, MIDI semitones, **Riemannian theory**, or **Neo-Riemannian theory** as the internal harmonic truth model.
+- **31-EDO is the native pitch grid.**
 - Quarter-comma meantone / 31-EDO spelling logic must distinguish enharmonic spellings.
-- G# and Ab are not the same object unless an explicitly defined spelling relation says so.
-- Native pitch model must use spelled 31-EDO pitches, not 12-tone pitch classes.
-- Frequencies must be calculated by 31 equal divisions of the octave:
-  frequency = referenceHz * 2 ** ((absoluteStep31 - referenceStep31) / 31)
+- `G#` and `Ab` are not the same object unless an explicitly defined spelling relation says so.
+- Native pitch model must use **spelled 31-EDO pitches**, not 12-tone pitch classes.
+- Frequency calculations must use:
+  - `frequency = referenceHz * 2 ** ((absoluteStep31 - referenceStep31) / 31)`
+- No hidden 12-EDO assumptions may be introduced.
 
-Core natural pitch classes in 31-EDO:
-C = 0
-D = 5
-E = 10
-F = 13
-G = 18
-A = 23
-B = 28
+## Native Pitch Constants (31-EDO)
+- `C = 0`
+- `D = 5`
+- `E = 10`
+- `F = 13`
+- `G = 18`
+- `A = 23`
+- `B = 28`
 
-Accidental logic:
-half-flat  = -1 step
-flat       = -2 steps
-natural    =  0 steps
-half-sharp = +1 step
-sharp      = +2 steps
-double-flat = -4 steps
-double-sharp = +4 steps
+## Accidental Logic (31-EDO)
+- `half-flat = -1 step`
+- `flat = -2 steps`
+- `natural = 0 steps`
+- `half-sharp = +1 step`
+- `sharp = +2 steps`
+- `double-flat = -4 steps`
+- `double-sharp = +4 steps`
 
-Primary build order:
-1. Architecture and structure.
-2. 31-EDO piano keyboard + sound engine.
-3. Score editor for S-A-T-B.
-4. Rule checker and harmoniser.
-5. Full audit, tests, fixes, and verification.
-
-Technology target:
+## Technology Target
 - Vite
 - React
 - TypeScript
-- Native Web Audio API for sound
+- Native Web Audio API
 - SVG/React UI
-- VexFlow may be used for notation support, but must not own the pitch model
-- Tone.js may be used only for optional scheduling/effects, not as the pitch authority
-- Zustand or equivalent lightweight state management is acceptable
-- Vitest for tests
+- Zustand or equivalent lightweight state management
+- Vitest
+- ESLint
+- Prettier
+- VexFlow may be used later for notation support, but must not own the pitch model.
+- Tone.js may be used later only for optional scheduling/effects, not as pitch authority.
 
-Quality standard:
-- Production-quality TypeScript
-- Strong domain separation
-- No hidden 12-EDO assumptions
-- Clean architecture
-- Testable algorithms
-- Clear comments only where useful
-- No oversized files
-- No placeholder business logic in completed modules
-- Every phase must leave the app runnable
+## Build Order
+1. Repository preflight and identity correction.
+2. Architecture and structure.
+3. 31-EDO piano keyboard + sound engine.
+4. SATB score editor.
+5. Rule checker and harmoniser.
+6. Full audit, tests, fixes, and verification.
 
-When you finish:
-- Summarize changed files.
-- Explain how to run the app.
-- Explain how to run tests.
-- List remaining limitations honestly.
+## Code Quality Rules
+- Production-quality TypeScript.
+- Strong domain separation.
+- Clean architecture.
+- Testable algorithms.
+- Clear comments only where useful.
+- No oversized files.
+- No placeholder business logic in completed modules.
+- No hidden 12-EDO assumptions.
+- Every phase must leave the app runnable.
+
+## Testing Requirements
+- Use Vitest for unit and integration tests.
+- Run tests and build checks after each completed prompt/stage.
+- Treat failing checks as blockers for progressing to the next stage.
+
+## Completion Reporting Requirements
+When finishing a task, Codex must provide:
+- Summary of changed files.
+- Commands run.
+- Tests run and results.
+- Build result.
+- Remaining limitations and follow-up risks.
